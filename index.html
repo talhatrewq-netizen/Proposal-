@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Mehrin ❤️</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+
+  font-family:Georgia,serif;
+
+  background:linear-gradient(135deg,#ffe0ec,#f5d9ff,#ffe9e2);
+
+  color:#71334f;
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+
+}
+
+.page{
+
+  display:none;
+
+  min-height:100vh;
+
+  padding:35px 20px;
+
+  text-align:center;
+
+  align-items:center;
+
+  justify-content:center;
+
+  flex-direction:column;
+
+}
+
+.page.active{display:flex}
+
+h1{font-size:clamp(30px,8vw,48px);margin-bottom:20px}
+
+p{font-size:18px;line-height:1.8;max-width:550px;margin:12px auto}
+
+button{
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:14px 28px;
+
+  margin:10px;
+
+  background:#e84d91;
+
+  color:white;
+
+  font-size:17px;
+
+  cursor:pointer;
+
+  box-shadow:0 5px 15px #d77a9c55;
+
+}
+
+button:hover{transform:scale(1.05)}
+
+.secondary{background:#a66bc4}
+
+.photo{
+
+  width:min(280px,80vw);
+
+  height:330px;
+
+  border:6px solid white;
+
+  border-radius:22px;
+
+  object-fit:cover;
+
+  box-shadow:0 10px 30px #9b547755;
+
+  background:#fff1f6;
+
+}
+
+.photo-note{font-size:14px;color:#9b6680}
+
+.heart{
+
+  position:fixed;
+
+  bottom:-30px;
+
+  animation:floatUp 7s linear infinite;
+
+  pointer-events:none;
+
+  z-index:-1;
+
+}
+
+@keyframes floatUp{
+
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+}
+
+.music-panel{
+
+  position:fixed;
+
+  bottom:12px;
+
+  right:12px;
+
+  background:#ffffffdd;
+
+  padding:10px 13px;
+
+  border-radius:18px;
+
+  box-shadow:0 3px 15px #a45a7b33;
+
+  z-index:10;
+
+}
+
+.music-panel button{font-size:13px;padding:9px 13px;margin:2px}
+
+.music-panel input{width:75px;vertical-align:middle}
+
+#proposalResult{font-size:24px;color:#d6387c;margin-top:20px}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="page active" id="page1">
+
+  <div style="font-size:65px">💗</div>
+
+  <h1>Hey, My Mehrin!</h1>
+
+  <p>I made a little something for someone who makes my world beautiful.</p>
+
+  <p>Are you ready for a little surprise? 🥺</p>
+
+  <button onclick="showPage(2)">Open Your Surprise 💌</button>
+
+</section>
+
+<section class="page" id="page2">
+
+  <div style="font-size:55px">🌷</div>
+
+  <h1>Our Little Story</h1>
+
+  <p>
+
+    Sometimes, one person comes into your life and makes everything feel different.
+
+    For me, that person is you.
+
+  </p>
+
+  <p>
+
+    Your smile, your little talks, your cute anger and all our memories mean
+
+    more to me than words can explain.
+
+  </p>
+
+  <p>I'm so lucky to have you, Mehrin. ❤️</p>
+
+  <button onclick="showPage(3)">One More Surprise 📸</button>
+
+</section>
+
+<section class="page" id="page3">
+
+  <h1>My Favourite Person 📸</h1>
+
+  <!-- Replace mehrin.jpg with your photo filename -->
+
+  <img class="photo" src="mehrin.jpg" alt="Mehrin's Photo"
+
+       onerror="this.style.display='none';document.getElementById('photoFallback').style.display='block'">
+
+  <p id="photoFallback" style="display:none">
+
+    🌸 Add your photo here by naming it <b>mehrin.jpg</b>
+
+  </p>
+
+  <p class="photo-note">A little place for my favourite smile. ❤️</p>
+
+  <button onclick="showPage(4)">The Final Question 💍</button>
+
+</section>
+
+<section class="page" id="page4">
+
+  <div style="font-size:65px">💍</div>
+
+  <h1>Mehrin, Will You Be Mine Forever?</h1>
+
+  <p>
+
+    I don't promise that every day will be perfect.
+
+    But I promise to keep choosing you, caring for you,
+
+    and making beautiful memories together.
+
+  </p>
+
+  <p>So, my love… will you stay with me forever? 🥹</p>
+
+  <div>
+
+    <button onclick="sayYes()">YES! ❤️</button>
+
+    <button class="secondary" onclick="sayNo()">No 🙈</button>
+
+  </div>
+
+  <div id="proposalResult"></div>
+
+  <button onclick="showPage(1)" class="secondary">Start Again ↻</button>
+
+</section>
+
+<div class="music-panel">
+
+  <button onclick="toggleMusic()" id="musicButton">♫ Play Music</button>
+
+  <input type="range" min="0" max="1" step="0.01" value="0.35"
+
+         oninput="setVolume(this.value)" aria-label="Music volume">
+
+</div>
+
+<script>
+
+function showPage(number){
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.getElementById('page'+number).classList.add('active');
+
+  window.scrollTo(0,0);
+
+}
+
+function sayYes(){
+
+  document.getElementById('proposalResult').innerHTML=
+
+    "YAAAAAY! ❤️🥹 I LOVE YOU, MEHRIN! Forever and always! 💍";
+
+  createHearts(30);
+
+}
+
+function sayNo(){
+
+  document.getElementById('proposalResult').innerHTML=
+
+    "Are you sure? 🥺 Give my heart one more chance! ❤️";
+
+}
+
+function createHearts(amount){
+
+  for(let i=0;i<amount;i++){
+
+    let h=document.createElement('div');
+
+    h.className='heart';
+
+    h.textContent=['❤️','💕','💗','💖','🌸'][Math.floor(Math.random()*5)];
+
+    h.style.left=Math.random()*100+'vw';
+
+    h.style.fontSize=(15+Math.random()*25)+'px';
+
+    h.style.animationDuration=(4+Math.random()*5)+'s';
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),9000);
+
+  }
+
+}
+
+setInterval(()=>createHearts(2),900);
+
+// Romantic piano-style background melody
+
+let audioContext=null;
+
+let masterGain=null;
+
+let musicTimer=null;
+
+let musicPlaying=false;
+
+let noteIndex=0;
+
+let volume=0.35;
+
+const melody=[
+
+  [523.25,659.25,783.99,659.25],
+
+  [493.88,587.33,739.99,587.33],
+
+  [440.00,554.37,659.25,554.37],
+
+  [392.00,493.88,587.33,493.88]
+
+];
+
+const chords=[
+
+  [261.63,329.63,392.00],
+
+  [246.94,293.66,369.99],
+
+  [220.00,277.18,329.63],
+
+  [196.00,246.94,293.66]
+
+];
+
+function setVolume(value){
+
+  volume=parseFloat(value);
+
+  if(masterGain){
+
+    masterGain.gain.setTargetAtTime(volume,audioContext.currentTime,0.1);
+
+  }
+
+}
+
+function playNote(frequency,start,duration,gainValue){
+
+  const osc=audioContext.createOscillator();
+
+  const gain=audioContext.createGain();
+
+  osc.type='sine';
+
+  osc.frequency.setValueAtTime(frequency,start);
+
+  gain.gain.setValueAtTime(0.0001,start);
+
+  gain.gain.exponentialRampToValueAtTime(gainValue,start+0.04);
+
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+
+  osc.connect(gain);
+
+  gain.connect(masterGain);
+
+  osc.start(start);
+
+  osc.stop(start+duration+0.05);
+
+}
+
+function playMusicStep(){
+
+  if(!musicPlaying)return;
+
+  const now=audioContext.currentTime+0.05;
+
+  const bar=Math.floor(noteIndex/4)%4;
+
+  const beat=noteIndex%4;
+
+  // Soft chord background
+
+  if(beat===0){
+
+    chords[bar].forEach((freq,i)=>{
+
+      playNote(freq,now,1.7,0.025);
+
+      playNote(freq*2,now,1.4,0.008);
+
+    });
+
+    // Soft bass note
+
+    playNote(chords[bar][0]/2,now,1.8,0.045);
+
+  }
+
+  // Main melody
+
+  playNote(melody[bar][beat],now,0.75,0.075);
+
+  playNote(melody[bar][beat]*2,now,0.45,0.012);
+
+  noteIndex++;
+
+}
+
+async function toggleMusic(){
+
+  const button=document.getElementById('musicButton');
+
+  if(!audioContext){
+
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
+    if(!AudioContextClass){
+
+      alert('Your browser does not support background music.');
+
+      return;
+
+    }
+
+    audioContext=new AudioContextClass();
+
+    masterGain=audioContext.createGain();
+
+    masterGain.gain.value=volume;
+
+    masterGain.connect(audioContext.destination);
+
+  }
+
+  if(audioContext.state==='suspended'){
+
+    await audioContext.resume();
+
+  }
+
+  if(musicPlaying){
+
+    musicPlaying=false;
+
+    clearInterval(musicTimer);
+
+    button.textContent='♫ Play Music';
+
+  }else{
+
+    musicPlaying=true;
+
+    button.textContent='♫ Pause Music';
+
+    playMusicStep();
+
+    musicTimer=setInterval(playMusicStep,500);
